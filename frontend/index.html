@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSort — Nhận diện & Phân loại Rác thải</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div>
+                <h1>EcoSort</h1>
+                <p class="subtitle">Nhận diện rác thải bằng YOLOv8 & hướng dẫn phân loại</p>
+            </div>
+            <div id="serverStatus" class="status-badge status-loading">Đang kiểm tra server...</div>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- Cột trái: Tải ảnh & cấu hình -->
+        <section class="card">
+            <h2>1. Chọn ảnh cần phân loại</h2>
+
+            <label id="dropZone" class="drop-zone" for="fileInput">
+                <input id="fileInput" type="file" accept="image/*" hidden />
+                <div class="drop-content">
+                    <strong>Bấm để chọn ảnh</strong> hoặc kéo thả ảnh vào đây
+                    <span>Hỗ trợ JPG, PNG, JFIF, WEBP</span>
+                </div>
+            </label>
+
+            <div class="control-row">
+                <label for="confRange">
+                    Ngưỡng tin cậy (<code>conf</code>): <strong id="confValue">0.25</strong>
+                </label>
+                <input id="confRange" type="range" min="0.10" max="0.90" step="0.05" value="0.25" />
+            </div>
+
+            <div class="action-row">
+                <button id="predictBtn" class="btn-primary" disabled>Nhận diện rác</button>
+                <button id="clearBtn" class="btn-secondary" disabled>Xóa ảnh</button>
+            </div>
+
+            <p id="errorBox" class="error-box hidden"></p>
+
+            <div class="canvas-wrapper">
+                <canvas id="resultCanvas"></canvas>
+                <p id="placeholderText" class="placeholder-text">Ảnh và khung nhận diện sẽ hiển thị tại đây</p>
+            </div>
+
+            <div id="metaInfo" class="meta-info hidden"></div>
+        </section>
+
+        <!-- Cột phải: Thống kê & hướng dẫn xử lý -->
+        <section class="card">
+            <h2>2. Kết quả & Hướng dẫn phân loại</h2>
+
+            <div id="emptyResult" class="empty-state">
+                Chọn một bức ảnh và bấm <strong>Nhận diện rác</strong> để xem danh sách vật thể và hướng dẫn xử lý.
+            </div>
+
+            <div id="resultPanel" class="hidden">
+                <h3>Số lượng phát hiện</h3>
+                <div id="countsList" class="counts-grid"></div>
+
+                <h3>Hướng dẫn xử lý từng loại</h3>
+                <div id="guidesList" class="guides-list"></div>
+
+                <h3>Chi tiết từng khung nhận diện</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Loại rác</th>
+                                <th>Độ tin cậy</th>
+                                <th>Tọa độ khung</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detectionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
