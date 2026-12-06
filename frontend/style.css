@@ -310,3 +310,84 @@ th {
 .hidden {
     display: none !important;
 }
+
+.stats-section {
+    margin-bottom: 32px;
+}
+
+.fb-note {
+    margin: 4px 0 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.fb-wrong {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.fb-wrong select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: 0.86rem;
+}
+
+.bar-label {
+    width: 130px;
+    font-weight: 600;
+}
+
+.bar-track {
+    flex: 1;
+    background: #eef2f0;
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.bar-num {
+    width: 40px;
+    text-align: right;
+}
+.camera-panel {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111814;
+}
+
+.camera-panel video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.history-header h2 {
+    margin: 0;
+}

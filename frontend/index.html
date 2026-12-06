@@ -20,9 +20,9 @@
     </header>
 
     <main class="container main-grid">
-        <!-- Cột trái: Tải ảnh & cấu hình -->
+        <!-- Cột trái: Tải ảnh / Camera & cấu hình -->
         <section class="card">
-            <h2>1. Chọn ảnh cần phân loại</h2>
+            <h2>1. Chọn ảnh hoặc bật camera</h2>
 
             <label id="dropZone" class="drop-zone" for="fileInput">
                 <input id="fileInput" type="file" accept="image/*" hidden />
@@ -40,8 +40,18 @@
             </div>
 
             <div class="action-row">
-                <button id="predictBtn" class="btn-primary" disabled>Nhận diện rác</button>
-                <button id="clearBtn" class="btn-secondary" disabled>Xóa ảnh</button>
+                <button id="predictBtn" class="btn-primary" type="button" disabled>Nhận diện rác</button>
+                <button id="clearBtn" class="btn-secondary" type="button" disabled>Xóa ảnh</button>
+            </div>
+
+            <div class="action-row">
+                <button id="cameraToggleBtn" class="btn-secondary" type="button">Bật camera</button>
+                <button id="capturePredictBtn" class="btn-primary" type="button" disabled>Chụp &amp; nhận diện</button>
+            </div>
+
+            <div id="cameraPanel" class="camera-panel hidden">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <canvas id="cameraCanvas" class="hidden"></canvas>
             </div>
 
             <p id="errorBox" class="error-box hidden"></p>
@@ -59,7 +69,7 @@
             <h2>2. Kết quả & Hướng dẫn phân loại</h2>
 
             <div id="emptyResult" class="empty-state">
-                Chọn một bức ảnh và bấm <strong>Nhận diện rác</strong> để xem danh sách vật thể và hướng dẫn xử lý.
+                Chọn một bức ảnh hoặc chụp từ camera rồi bấm nhận diện để xem danh sách vật thể và hướng dẫn xử lý.
             </div>
 
             <div id="resultPanel" class="hidden">
@@ -68,6 +78,9 @@
 
                 <h3>Hướng dẫn xử lý từng loại</h3>
                 <div id="guidesList" class="guides-list"></div>
+
+                <h3>Phản hồi của bạn</h3>
+                <div id="feedbackBox"></div>
 
                 <h3>Chi tiết từng khung nhận diện</h3>
                 <div class="table-wrap">
@@ -86,6 +99,23 @@
             </div>
         </section>
     </main>
+
+    <section class="container stats-section">
+        <div class="card" id="statsCard">
+            <h2>3. Thống kê từ lịch sử nhận diện</h2>
+            <div id="statsBox" class="empty-state">Đang tải thống kê...</div>
+        </div>
+    </section>
+
+    <section class="container stats-section">
+        <div class="card" id="historyCard">
+            <div class="history-header">
+                <h2>4. Lịch sử nhận diện gần đây</h2>
+                <button id="refreshHistoryBtn" class="btn-secondary" type="button">Tải lại</button>
+            </div>
+            <div id="historyBox" class="empty-state">Đang tải lịch sử...</div>
+        </div>
+    </section>
 
     <script src="/static/app.js"></script>
 </body>
