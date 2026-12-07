@@ -15,12 +15,18 @@
                 <h1>EcoSort</h1>
                 <p class="subtitle">Nhận diện rác thải bằng YOLOv8 & hướng dẫn phân loại</p>
             </div>
-            <div id="serverStatus" class="status-badge status-loading">Đang kiểm tra server...</div>
+            <div class="topbar-actions">
+                <div id="auth-bar" class="auth-bar">
+                    <span id="auth-status">Đang dùng chế độ khách</span>
+                    <button id="btn-open-auth" class="btn-secondary" type="button">Đăng nhập / Đăng ký</button>
+                    <button id="btn-logout" class="btn-secondary" type="button" hidden>Đăng xuất</button>
+                </div>
+                <div id="serverStatus" class="status-badge status-loading">Đang kiểm tra server...</div>
+            </div>
         </div>
     </header>
 
     <main class="container main-grid">
-        <!-- Cột trái: Tải ảnh / Camera & cấu hình -->
         <section class="card">
             <h2>1. Chọn ảnh hoặc bật camera</h2>
 
@@ -64,7 +70,6 @@
             <div id="metaInfo" class="meta-info hidden"></div>
         </section>
 
-        <!-- Cột phải: Thống kê & hướng dẫn xử lý -->
         <section class="card">
             <h2>2. Kết quả & Hướng dẫn phân loại</h2>
 
@@ -101,21 +106,130 @@
     </main>
 
     <section class="container stats-section">
-        <div class="card" id="statsCard">
-            <h2>3. Thống kê từ lịch sử nhận diện</h2>
-            <div id="statsBox" class="empty-state">Đang tải thống kê...</div>
+        <div class="card" id="historyCard">
+            <div class="history-header">
+                <h2>3. Lịch sử nhận diện của bạn</h2>
+                <div class="action-row">
+                    <button id="refreshHistoryBtn" class="btn-secondary" type="button">Tải lại</button>
+                    <button id="clearMyHistoryBtn" class="btn-secondary" type="button" hidden>Xóa lịch sử của
+                        tôi</button>
+                </div>
+            </div>
+            <div id="historyBox" class="empty-state">Đăng nhập tài khoản để lưu và xem lịch sử nhận diện.</div>
         </div>
     </section>
 
-    <section class="container stats-section">
-        <div class="card" id="historyCard">
-            <div class="history-header">
-                <h2>4. Lịch sử nhận diện gần đây</h2>
-                <button id="refreshHistoryBtn" class="btn-secondary" type="button">Tải lại</button>
+    <!-- Chỉ hiển thị khi đăng nhập bằng tài khoản người dùng thường -->
+    <section id="account-section" class="container stats-section" hidden>
+        <div class="card" id="accountCard">
+            <h2>Tài khoản của bạn</h2>
+            <p class="fb-note">Xóa tài khoản sẽ xóa vĩnh viễn tài khoản và toàn bộ lịch sử nhận diện gắn với tài khoản
+                này.</p>
+            <div class="action-row">
+                <button id="btn-delete-my-account" class="btn-secondary" type="button">Xóa tài khoản</button>
             </div>
-            <div id="historyBox" class="empty-state">Đang tải lịch sử...</div>
         </div>
     </section>
+
+    <!-- Chỉ hiển thị khi đăng nhập bằng tài khoản admin -->
+    <section id="admin-section" class="container stats-section" hidden>
+        <div class="card" id="statsCard">
+            <h2>4. Thống kê toàn bộ hệ thống (Admin)</h2>
+            <div id="statsBox" class="empty-state">Đang tải thống kê...</div>
+        </div>
+
+        <div class="card" id="adminPanel" style="margin-top: 16px;">
+            <h2>5. Quản trị người dùng & Dữ liệu (Admin)</h2>
+            <div class="action-row">
+                <button id="btn-load-users" class="btn-secondary" type="button">Danh sách người dùng</button>
+                <button id="btn-load-feedbacks" class="btn-secondary" type="button">Phản hồi nhận diện sai</button>
+                <button id="btn-load-admin-detections" class="btn-secondary" type="button">Tất cả lịch sử</button>
+                <input id="admin-delete-user-id" type="number" min="1" placeholder="ID user" style="width: 96px;" />
+                <button id="btn-admin-delete-user" class="btn-secondary" type="button">Xóa người dùng</button>
+            </div>
+            <pre id="admin-output"></pre>
+        </div>
+    </section>
+
+    <dialog id="auth-modal" class="auth-dialog">
+        <div class="auth-card">
+            <div class="auth-head">
+                <div>
+                    <h3 id="auth-modal-title">Đăng nhập</h3>
+                    <p id="auth-modal-sub" class="auth-sub">Đăng nhập để lưu lịch sử nhận diện của bạn</p>
+                </div>
+                <button type="button" id="auth-close" class="icon-close" aria-label="Đóng">×</button>
+            </div>
+
+            <!-- Form Đăng nhập -->
+            <form id="login-form" class="auth-form-body">
+                <div class="field-group">
+                    <label for="login-identifier">Tên đăng nhập hoặc Email</label>
+                    <input id="login-identifier" type="text" autocomplete="username" required minlength="3" />
+                </div>
+                <div class="field-group">
+                    <label for="login-password">Mật khẩu</label>
+                    <input id="login-password" type="password" autocomplete="current-password" required minlength="6" />
+                </div>
+                <button type="submit" class="btn-primary auth-submit-btn">Đăng nhập</button>
+            </form>
+
+            <!-- Form Đăng ký -->
+            <form id="register-form" class="auth-form-body" hidden>
+                <div class="field-group">
+                    <label for="reg-username">Tên đăng nhập</label>
+                    <input id="reg-username" type="text" autocomplete="username" required minlength="3" />
+                </div>
+                <div class="field-group">
+                    <label for="reg-email">Email</label>
+                    <input id="reg-email" type="email" autocomplete="email" required />
+                </div>
+                <div class="field-group">
+                    <label for="reg-password">Mật khẩu</label>
+                    <input id="reg-password" type="password" autocomplete="new-password" required minlength="6" />
+                </div>
+                <div class="field-group">
+                    <label for="reg-password-confirm">Nhập lại mật khẩu</label>
+                    <input id="reg-password-confirm" type="password" autocomplete="new-password" required
+                        minlength="6" />
+                </div>
+                <button type="submit" class="btn-primary auth-submit-btn">Tạo tài khoản</button>
+            </form>
+
+            <!-- Form Quên mật khẩu & Đặt lại mật khẩu -->
+            <div id="forgot-panel" class="auth-form-body" hidden>
+                <form id="forgot-request-form" class="auth-form-body">
+                    <div class="field-group">
+                        <label for="forgot-email">Email tài khoản</label>
+                        <input id="forgot-email" type="email" autocomplete="email" required />
+                    </div>
+                    <button type="submit" class="btn-secondary auth-submit-btn">Gửi mã đặt lại mật khẩu</button>
+                </form>
+                <p id="reset-token-hint" class="auth-sub"></p>
+
+                <form id="reset-confirm-form" class="auth-form-body">
+                    <div class="field-group">
+                        <label for="reset-token">Mã xác nhận</label>
+                        <input id="reset-token" type="text" required minlength="6" />
+                    </div>
+                    <div class="field-group">
+                        <label for="reset-new-password">Mật khẩu mới</label>
+                        <input id="reset-new-password" type="password" autocomplete="new-password" required
+                            minlength="6" />
+                    </div>
+                    <button type="submit" class="btn-primary auth-submit-btn">Đổi mật khẩu mới</button>
+                </form>
+            </div>
+
+            <p id="auth-error" class="auth-error" role="alert"></p>
+
+            <div class="auth-footer-links">
+                <button type="button" id="btn-switch-register" class="btn-link">Chưa có tài khoản? Đăng ký</button>
+                <button type="button" id="btn-switch-login" class="btn-link" hidden>Quay lại Đăng nhập</button>
+                <button type="button" id="btn-switch-forgot" class="btn-link">Quên mật khẩu?</button>
+            </div>
+        </div>
+    </dialog>
 
     <script src="/static/app.js"></script>
 </body>

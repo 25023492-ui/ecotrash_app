@@ -1,38 +1,69 @@
 {
     "BIODEGRADABLE": {
-        "ten_tieng_viet": "Rác hữu cơ dễ phân hủy",
-        "nhom_thung": "Thùng rác hữu cơ",
-        "huong_dan": "Gom riêng thức ăn thừa, vỏ trái cây, lá cây hoặc bã trà/cà phê; tránh lẫn túi nilon, nhựa hoặc thủy tinh.",
-        "tai_che": "Có thể ủ làm phân compost hoặc xử lý hữu cơ theo quy định địa phương."
+        "ten_tieng_viet": "Rác hữu cơ / Phân hủy sinh học",
+        "nhom_thung": "Thùng rác hữu cơ / ủ phân (xanh lá hoặc thùng riêng)",
+        "huong_dan": "Thu gom vỏ rau củ, trái cây, bã trà/cà phê, cơm thừa, lá cây, vỏ trứng và các vật liệu phân hủy sinh học tự nhiên. Tránh đổ lẫn nước lỏng tràn lan hoặc lẫn túi nilon, hộp nhựa, vỏ kim loại.",
+        "tai_che": "Có thể dùng làm phân compost hoặc ủ sinh học nếu không lẫn dầu mỡ nặng, hóa chất, xương lớn hoặc bao bì nhựa.",
+        "vi_du_thuong_gap": [
+            "Vỏ chuối, vỏ cam, bã cà phê, bã trà, cuống rau",
+            "Thức ăn thừa có nguồn gốc thực vật/hữu cơ",
+            "Lá cây khô, mùn cưa/gỗ tự nhiên chưa tẩm hóa chất"
+        ],
+        "luu_y_nham_lan": "Hộp đựng thức ăn bằng nhựa/xốp hoặc túi nilon đựng rác hữu cơ KHÔNG phải rác hữu cơ — cần tách rác hữu cơ ra trước khi phân loại bao bì."
     },
     "CARDBOARD": {
-        "ten_tieng_viet": "Bìa carton",
-        "nhom_thung": "Thùng rác tái chế",
-        "huong_dan": "Tháo băng keo/dây buộc, làm sạch cặn thức ăn hoặc dầu mỡ, gấp phẳng hộp carton trước khi bỏ.",
-        "tai_che": "Thu gom tái chế làm bột giấy và bao bì carton mới."
+        "ten_tieng_viet": "Bìa cứng / Carton",
+        "nhom_thung": "Thùng rác tái chế (giấy / bìa carton)",
+        "huong_dan": "Làm sạch phần dính bẩn/dầu mỡ, tháo băng keo/dây buộc/ghim nếu dễ tách, rồi gấp phẳng các thùng carton, hộp giấy dày và lõi giấy trước khi bỏ vào thùng tái chế.",
+        "tai_che": "Tái chế tốt thành bột giấy và bìa carton mới khi giữ được độ khô và sạch.",
+        "vi_du_thuong_gap": [
+            "Thùng carton đóng gói hàng hóa, hộp giày, hộp giấy cứng",
+            "Lõi giấy vệ sinh/giấy cuộn, tấm bìa lót cứng"
+        ],
+        "luu_y_nham_lan": "Hộp bìa dính nhiều dầu mỡ thức ăn, bị ướt nhũn hoặc hộp giấy nhiều lớp có tráng nhôm/nhựa bên trong có thể làm hỏng lô tái chế — phần dính bẩn nặng nên loại bỏ riêng."
     },
     "GLASS": {
         "ten_tieng_viet": "Thủy tinh",
-        "nhom_thung": "Thùng rác tái chế (cẩn trọng mảnh vỡ)",
-        "huong_dan": "Tráng sạch bên trong chai/lọ thủy tinh; nếu có mảnh vỡ sắc nhọn thì gói kỹ bằng giấy dày hoặc hộp cứng trước khi bỏ để tránh gây thương tích.",
-        "tai_che": "Nghiền và nấu chảy tái chế thành sản phẩm thủy tinh mới."
+        "nhom_thung": "Thùng rác thủy tinh / tái chế riêng",
+        "huong_dan": "Đổ hết chất lỏng còn sót, tráng sơ chai/lọ thủy tinh và để ráo. Với mảnh thủy tinh vỡ hoặc chén đĩa sành sứ/thủy tinh vỡ, hãy bọc kỹ trong giấy/hộp cứng và ghi chú rõ để tránh gây thương tích khi thu gom.",
+        "tai_che": "Thủy tinh sạch có thể nấu chảy tái chế nhiều lần mà không giảm chất lượng nếu tách đúng màu và không lẫn tạp chất.",
+        "vi_du_thuong_gap": [
+            "Chai nước, lọ thủy tinh, hũ đựng thực phẩm bằng thủy tinh",
+            "Ly/cốc thủy tinh, mảnh thủy tinh (cần bọc an toàn)"
+        ],
+        "luu_y_nham_lan": "Nắp chai bằng kim loại hoặc nhựa nên tháo riêng; gương, bóng đèn, gốm sứ chịu nhiệt dễ làm sai lệch dòng tái chế thủy tinh thông thường."
     },
     "METAL": {
         "ten_tieng_viet": "Kim loại",
-        "nhom_thung": "Thùng rác tái chế",
-        "huong_dan": "Đổ hết chất lỏng còn sót lại trong lon nước/hộp kim loại, tráng sơ và bóp gọn nếu có thể.",
-        "tai_che": "Tái chế hiệu quả cao thành phôi kim loại mới."
+        "nhom_thung": "Thùng rác tái chế kim loại",
+        "huong_dan": "Đổ sạch phần còn lại bên trong lon/hộp kim loại, tráng sơ và làm bẹp nhẹ các lon nhôm/thiếc để tiết kiệm thể tích. Cẩn thận với các vật sắc nhọn hoặc dụng cụ kim loại có tay cầm nhựa/gỗ.",
+        "tai_che": "Kim loại (đặc biệt nhôm và thép) có giá trị tái chế cao và giữ được tính chất sau khi nấu chảy.",
+        "vi_du_thuong_gap": [
+            "Lon nước ngọt, lon bia, hộp thiếc đựng thực phẩm đã rửa sạch",
+            "Vỏ nắp kim loại, móc/vật dụng kim loại nhỏ"
+        ],
+        "luu_y_nham_lan": "Bình xịt/lon còn sót hóa chất hoặc vật dụng kim loại cồng kềnh, có cán/lưỡi sắc cần xử lý thận trọng; khi mô hình nhận diện nhầm vật sáng bóng, hãy kiểm tra lại ánh sáng và độ tin cậy (conf)."
     },
     "PAPER": {
         "ten_tieng_viet": "Giấy",
-        "nhom_thung": "Thùng rác tái chế",
-        "huong_dan": "Giữ giấy khô ráo, sạch sẽ; tách riêng giấy dính dầu mỡ, giấy ướt hoặc giấy phủ nilon/sáp vì khó tái chế.",
-        "tai_che": "Phân loại và tái chế thành giấy tái sinh."
+        "nhom_thung": "Thùng rác tái chế (giấy)",
+        "huong_dan": "Giữ giấy khô, phẳng và sạch; loại bỏ ghim bấm, kẹp kim loại hoặc lớp bọc nilon nếu có. Không bỏ chung giấy ướt, giấy dính dầu mỡ hay khăn giấy đã lau chùi vào thùng tái chế giấy.",
+        "tai_che": "Giấy sạch và khô được nghiền thành bột giấy để tái chế thành giấy viết, giấy in hoặc bao bì giấy.",
+        "vi_du_thuong_gap": [
+            "Giấy vở, giấy in, tài liệu cũ, sách báo, phong bì giấy",
+            "Túi giấy khô sạch không dính dầu mỡ"
+        ],
+        "luu_y_nham_lan": "Khăn giấy đã dùng, giấy ăn bẩn, hóa đơn nhiệt hoặc giấy phủ nhựa/sáp khó tái chế hơn giấy thường; bìa cứng dày nên tách riêng hoặc xếp gọn đúng nhóm CARDBOARD."
     },
     "PLASTIC": {
         "ten_tieng_viet": "Nhựa",
-        "nhom_thung": "Thùng rác tái chế",
-        "huong_dan": "Làm rỗng và tráng sạch chai/hộp nhựa, bóp dẹp chai để tiết kiệm diện tích; lưu ý túi nilon mỏng hoặc nhựa bẩn có thể khó tái chế hơn nhựa cứng.",
-        "tai_che": "Phân loại theo loại nhựa và tái chế thành hạt nhựa/sản phẩm nhựa tái sinh."
+        "nhom_thung": "Thùng rác tái chế nhựa",
+        "huong_dan": "Đổ hết chất lỏng/cặn thức ăn, tráng sạch và để ráo chai nhựa, hộp nhựa, can nhựa trước khi bỏ vào nhóm nhựa. Với túi nilon sạch/khô, gom gọn hoặc xử lý theo quy định thu gom bao bì nhựa tại địa phương.",
+        "tai_che": "Nhựa cứng sạch (như PET, HDPE) dễ tái chế nhất; túi nilon mỏng và hộp nhựa bẩn cần làm sạch để tránh nhiễm bẩn mẻ tái chế.",
+        "vi_du_thuong_gap": [
+            "Chai nước suối/nước ngọt, can nhựa, hộp nhựa đã rửa sạch",
+            "Túi nilon, cốc/khay nhựa sạch"
+        ],
+        "luu_y_nham_lan": "Hộp đựng thức ăn còn bám dầu mỡ hoặc cặn hữu cơ dễ bị nhầm lẫn giữa PLASTIC và BIODEGRADABLE — cần rửa sạch trước khi phân loại và kiểm tra lại kết quả trên ảnh."
     }
 }

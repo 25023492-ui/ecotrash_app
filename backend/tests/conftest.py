@@ -9,6 +9,7 @@ import sys
 import types
 
 import pytest
+from fastapi.testclient import TestClient
 from PIL import Image
 
 
@@ -75,21 +76,39 @@ def fake_weights(tmp_path):
 
 @pytest.fixture
 def client(tmp_path, monkeypatch, fake_weights):
-    from fastapi.testclient import TestClient
     import backend.main as main
 
     monkeypatch.setattr(main, "DEFAULT_WEIGHTS", fake_weights)
     monkeypatch.setenv("ECOSORT_DB_PATH", str(tmp_path / "test.db"))
+    monkeypatch.setenv("ECOSORT_ADMIN_PASS", "admin123")  # chỉ dùng trong test
     with TestClient(main.app) as test_client:
         yield test_client
 
 
 @pytest.fixture
 def client_no_model(tmp_path, monkeypatch):
-    from fastapi.testclient import TestClient
     import backend.main as main
 
     monkeypatch.setattr(main, "DEFAULT_WEIGHTS", tmp_path / "khong_ton_tai.pt")
     monkeypatch.setenv("ECOSORT_DB_PATH", str(tmp_path / "test.db"))
+    monkeypatch.setenv("ECOSORT_ADMIN_PASS", "admin123")  # chỉ dùng trong test
     with TestClient(main.app) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def admin_token(client: TestClient) -> str:
+    res = client.post("/auth/login", json={"identifier": "admin", "password": "admin123"})
+    assert res.status_code == 200
+    return res.json()["access_token"]
+
+
+@pytest.fixture
+def user_headers(client: TestClient) -> dict[str, str]:
+    client.post(
+        "/auth/register",
+        json={"username": "api_user", "email": "api_user@example.com", "password": "password123"},
+    )
+    res = client.post("/auth/login", json={"identifier": "api_user", "password": "password123"})
+    assert res.status_code == 200
+    return {"Authorization": f"Bearer {res.json()['access_token']}"}
