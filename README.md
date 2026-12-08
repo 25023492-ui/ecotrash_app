@@ -1,100 +1,85 @@
+# EcoSort — Hệ thống Nhận diện & Hướng dẫn Phân loại Rác thải Thông minh
+
+Ứng dụng web full-stack hỗ trợ nhận diện, khoanh vùng (object detection & instance segmentation) rác thải qua ảnh tải lên hoặc camera và đưa ra hướng dẫn phân loại, xử lý tại nguồn bằng tiếng Việt theo 6 nhóm rác phổ biến.
+
+- **Ứng dụng trực tuyến (Render):** https://ecotrash-app.onrender.com
+- **Kiểm tra trạng thái hệ thống (Healthcheck):** https://ecotrash-app.onrender.com/health
+- **Mã nguồn (GitHub):** https://github.com/25023492-ui/ecotrash_app
+
 ---
-title: EcoSort
-emoji: ♻️
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
+
+## 1. Tính năng chính
+
+- **Nhận diện & phân đoạn 6 nhóm rác thải bằng YOLOv8-Seg:**
+  - `BIODEGRADABLE` (Rác hữu cơ / dễ phân hủy)
+  - `CARDBOARD` (Bìa carton)
+  - `GLASS` (Thủy tinh)
+  - `METAL` (Kim loại)
+  - `PAPER` (Giấy)
+  - `PLASTIC` (Nhựa)
+- **Tùy chỉnh ngưỡng tin cậy (`conf`) & trực quan hóa kết quả:**
+  - Thanh trượt điều chỉnh ngưỡng tin cậy từ `0.05` đến `0.95` (mặc định `0.25`).
+  - Vẽ khung bao (`bounding box`) và vùng đa giác (`polygon segmentation`) trực tiếp lên ảnh kèm nhãn tiếng Việt, độ tin cậy và thống kê số lượng từng loại rác.
+  - Hiển thị hướng dẫn phân loại, làm sạch và lưu ý xử lý chi tiết bằng tiếng Việt cho từng nhóm rác từ `backend/huong_dan.json`.
+- **Hỗ trợ cả tải ảnh và chụp từ Camera:**
+  - Tải ảnh trực tiếp (`JPG`, `PNG`, `JFIF`, `WEBP`, giới hạn dung lượng mặc định `10 MB`).
+  - Luồng **Bật camera → Chụp & nhận diện** (chụp khung hình hiện tại, gửi phân tích và tự động tắt camera để tiết kiệm tài nguyên).
+- **Quản lý tài khoản & Phân quyền (`Guest` / `User` / `Admin`):**
+  - Chế độ khách (`Guest`): dùng thử nhận diện nhanh và lưu lịch sử cục bộ trên trình duyệt.
+  - Người dùng (`User`): đăng ký/đăng nhập bằng email, khôi phục mật khẩu và lưu lịch sử nhận diện cá nhân vào SQLite.
+  - Quản trị viên (`Admin`): xem thống kê tổng quan toàn hệ thống, phân bố nhóm rác và quản lý danh sách tài khoản người dùng.
+
 ---
 
-# EcoSort – Nhận diện và hướng dẫn phân loại rác thải bằng YOLOv8
+## 2. Kết quả huấn luyện & đánh giá mô hình (YOLOv8-Seg)
 
-Ứng dụng web nhận diện và phân vùng **nhiều món rác trong một ảnh** (hoặc qua camera trực tiếp), vẽ vùng phân đoạn/khung quanh từng món,
-đếm số lượng theo loại và hướng dẫn cách xử lý bằng tiếng Việt. Bài tập lớn học phần Trí tuệ nhân tạo (Application Track).
+Mô hình nhận diện & phân đoạn 6 nhóm rác thải (`backend/weights/best.pt`) đạt hiệu năng tốt nhất tại Epoch 12–14 trên tập kiểm định (`val`):
 
-- **Bản chạy trực tuyến:** https://ecotrash-app.onrender.com/
-- **Nhóm:** 20 – Thành viên: Nguyễn Đức Mạnh
+| Chỉ số đánh giá | Bounding Box `(B)` | Segmentation Mask `(M)` | Ghi chú |
+| :--- | :---: | :---: | :--- |
+| **mAP@50** | **77.83%** (`0.7783`) | **76.80%** (`0.7680`) | Box: Epoch 14 · Mask: Epoch 12 |
+| **mAP@50-95** | **71.83%** (`0.7183`) | **70.17%** (`0.7017`) | Đạt đỉnh tại Epoch 14 |
+| **Precision** | **80.74%** (`0.8074`) | **82.09%** (`0.8209`) | Tại epoch đạt mAP@50 cao nhất |
+| **Recall** | **70.79%** (`0.7079`) | **69.23%** (`0.6923`) | Tại epoch đạt mAP@50 cao nhất |
 
-## Chức năng
+---
 
-| Chức năng | Mô tả |
-|---|---|
-| Nhận diện từ ảnh | Tải ảnh lên, YOLOv8 Segmentation vẽ vùng/khung và đếm theo loại |
-| Camera trực tiếp | Chụp ảnh trực tiếp từ camera và gửi lên máy chủ, vẽ vùng/khung nhận diện |
-| Hướng dẫn xử lý | Bỏ vào thùng nào, cách làm sạch, tái chế, ví dụ và lưu ý nhầm lẫn (tiếng Việt, `backend/huong_dan.json`) |
-| Phản hồi Đúng/Sai | Lưu vào SQLite để cải thiện mô hình về sau |
-| Thống kê | Biểu đồ số lượng từng loại và bảng quản trị người dùng/phản hồi/lịch sử |
+## 3. Công nghệ sử dụng
 
-6 loại rác: BIODEGRADABLE (hữu cơ), CARDBOARD (bìa carton), GLASS (thủy tinh), METAL (kim loại), PAPER (giấy), PLASTIC (nhựa).
+- **Mô hình AI:** Ultralytics YOLOv8 Segmentation (`backend/weights/best.pt`)
+- **Backend:** Python, FastAPI, Uvicorn, Pydantic, Pillow, OpenCV / NumPy
+- **Cơ sở dữ liệu & Xác thực:** SQLite (`backend/database.py`), băm mật khẩu & token phiên (`backend/auth.py`)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`frontend/index.html`, `frontend/style.css`, `frontend/app.js`)
+- **Kiểm thử tự động:** Pytest (`backend/tests/`)
+- **Triển khai:** Docker trên Render (`Dockerfile`, `requirements.txt`)
 
-## Kiến trúc
+---
 
-Trình duyệt (HTML/JS, canvas, getUserMedia)
-│  HTTP: POST /predict (ảnh)   POST /feedback   GET /stats /history /health   /auth/*   /admin/*
-▼
-FastAPI (backend/main.py)  ──►  EcoSortDetector (backend/detector.py, YOLOv8)
-│                                 └─ backend/weights/best.pt
-└─►  SQLite (backend/database.py): người dùng, lịch sử nhận diện, phản hồi, đặt lại mật khẩu
+## 4. Cấu trúc thư mục
 
-
-## Cấu trúc thư mục
-
-backend/   main.py, detector.py, database.py, auth.py, huong_dan.json, weights/best.pt
-frontend/  index.html, app.js, style.css
-tests/     pytest (mô hình YOLO giả, kiểm thử phần mềm)
-Dockerfile, requirements.txt, requirements-dev.txt, pytest.ini
-
-
-## Chạy trên máy
-
-Yêu cầu Python 3.10 hoặc 3.11. Đặt file mô hình vào `backend/weights/best.pt`.
-
-python -m venv venv
-venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
-uvicorn backend.main:app --port 8000
-
-
-Mở `http://localhost:8000` (tài liệu API tự sinh tại `/docs`). **Chạy lệnh `uvicorn` từ thư mục gốc dự án.**
-Camera chỉ hoạt động trên `localhost` hoặc HTTPS.
-
-## Kiểm thử
-
-pip install -r requirements-dev.txt
-python -m pytest
-
-
-Các test kiểm tra phần mềm (API, cơ sở dữ liệu, xử lý ảnh, xử lý lỗi) bằng mô hình giả.
-Chất lượng thật của mô hình được đánh giá riêng ở mục dưới.
-
-## Mô hình và dữ liệu
-
-- Mô hình: YOLOv8 Segmentation (`best.pt`), huấn luyện tiếp từ trọng số tiền huấn luyện (Transfer Learning) trên Google Colab qua các vòng thử nghiệm (`ecosort_v3` / `v5`, `ecosort_v6_seg`, `ecosort_250_only`, `ecosort_v6_boost`, `ecosort_v6_boost_250x6`).
-- Dữ liệu: Gộp bộ dữ liệu phân loại rác nhiều lớp từ Roboflow, dữ liệu sinh học và 250 ảnh bổ sung có gán nhãn/polygon.
-- Kết quả trên **tập test** (612 ảnh, 3253 khung) của đợt huấn luyện v3:
-
-| Chỉ số | Giá trị |
-|---|---|
-| Precision | 0.769 |
-| Recall | 0.578 |
-| mAP50 | 0.674 |
-| mAP50-95 | 0.467 |
-
-- Kết quả sau khi mở rộng/tinh chỉnh dữ liệu: `ecosort_v6_seg` đạt Mask mAP50 = 0.723 trên 657 ảnh `val` của bộ gộp; `ecosort_250_only` đạt Box mAP50 = 0.262 / Mask mAP50 = 0.258; bản `ecosort_v6_boost_250x6` được chốt làm trọng số `best.pt` cho bản triển khai.
-
-## Hạn chế
-
-- Mô hình chỉ có 6 lớp, chưa nhận hộp xốp, pin, bóng đèn.
-- Với cảnh phức tạp hoặc có vật thể tương đồng/dính bẩn, mô hình có thể nhầm nhãn hoặc bỏ sót món nhỏ.
-- Recall còn hạn chế ở một số bối cảnh thực tế nên có thể bỏ sót vật thể.
-- Bản triển khai miễn phí chạy bằng CPU, tốc độ suy luận phụ thuộc tài nguyên máy chủ/máy chạy cục bộ.
-- Cơ sở dữ liệu SQLite trên bản trực tuyến miễn phí có thể bị đặt lại khi dịch vụ khởi động lại hoặc redeploy.
-- Nội dung hướng dẫn xử lý cần đối chiếu với quy định phân loại rác tại địa phương.
-
-## Triển khai lên Render
-
-1. Tạo Web Service trên Render trỏ tới repository `https://github.com/25023492-ui/ecotrash_app.git` (nhánh `main`), cấu hình build/run phù hợp với dự án (hoặc Docker / Python).
-2. Đảm bảo mã nguồn có đầy đủ `backend/` (kèm `weights/best.pt`), `frontend/`, `requirements.txt` và `README.md`.
-3. `git add .`, `git commit`, `git push origin main` lên GitHub.
-4. Theo dõi quá trình build/deploy trên Render cho tới khi hoạt động, rồi mở `https://ecotrash-app.onrender.com/`.
+```text
+ECOSORT_APP/
+├── backend/
+│   ├── main.py              # Khởi tạo FastAPI, định tuyến API & phục vụ frontend
+│   ├── detector.py          # Nạp trọng số YOLOv8, tiền xử lý ảnh & suy luận
+│   ├── database.py          # Quản lý SQLite (users, lịch sử nhận diện, thống kê)
+│   ├── auth.py              # Đăng ký, đăng nhập, phân quyền admin & bảo mật phiên
+│   ├── huong_dan.json       # Dữ liệu hướng dẫn phân loại 6 nhóm rác bằng tiếng Việt
+│   ├── weights/
+│   │   └── best.pt          # Trọng số mô hình YOLOv8-Seg đã huấn luyện
+│   └── tests/               # Bộ kiểm thử tự động với pytest
+│       ├── conftest.py
+│       ├── test_api.py
+│       ├── test_auth_admin.py
+│       ├── test_camera_flow.py
+│       ├── test_database.py
+│       ├── test_polygon.py
+│       └── test_security.py
+├── frontend/
+│   ├── index.html           # Giao diện chính & modal đăng nhập/đăng ký
+│   ├── style.css            # Giao diện tối, bảng thống kê & hiển thị responsive
+│   └── app.js               # Xử lý tải ảnh, camera, vẽ overlay, lịch sử & gọi API
+├── Dockerfile               # Đóng gói container triển khai trên Render
+├── pytest.ini               # Cấu hình chạy pytest
+├── requirements.txt         # Danh sách thư viện Python
+└── README.md
